@@ -2,12 +2,12 @@ Creating a bot is amazingly simple. There are three steps to it; creating the bo
 
 ## Creating the bot object
 
-Simply create a new object of the `Discordrb::Bot` class:
+Simply create a new object of the `Rubycord::Bot` class:
 
 ```ruby
-require 'discordrb'
+require 'rubycord'
 
-bot = Discordrb::Bot.new token: 'TOKEN HERE'
+bot = Rubycord::Bot.new token: 'TOKEN HERE'
 ```
 
 The initializer requires a token. If you're unsure how to get a token, look [here](https://discordapp.com/developers/applications/) - create an application (you don't need to set any redirect URIs), create a bot account for it and use that token. That's all for initialization, now you can start adding event handlers.
@@ -64,4 +64,4 @@ at_exit { bot.stop }
 bot.run
 ```
 
-That's it! You made a bot using discordrb.
+That's it! You made a bot using rubycord.

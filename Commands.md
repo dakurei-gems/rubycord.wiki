@@ -1,20 +1,20 @@
-discordrb has a system specifically to create bots that use commands. It provides advanced functionality such as command chaining, command nesting, and permissions.
+rubycord has a system specifically to create bots that use commands. It provides advanced functionality such as command chaining, command nesting, and permissions.
 
 ## Creating a command bot
 
 You create a command bot almost the same way as a regular bot:
 
 ```ruby
-require 'discordrb'
+require 'rubycord'
 
-bot = Discordrb::Commands::CommandBot.new token: '<token here>', client_id: 168123456789123456, prefix: '!'
+bot = Rubycord::Commands::CommandBot.new token: '<token here>', client_id: 168123456789123456, prefix: '!'
 ```
 
-As you can see, you instantiate `Discordrb::Commands::CommandBot` instead of `Discordrb::Bot`. Also, there's a third argument: the prefix, which is the string that has to be in front of a message for discordrb to recognize it as a command.
+As you can see, you instantiate `Rubycord::Commands::CommandBot` instead of `Rubycord::Bot`. Also, there's a third argument: the prefix, which is the string that has to be in front of a message for rubycord to recognize it as a command.
 
 ### Attributes
 
-There are further attributes available in the initializer that set some behaviours specific to command bots. See the [documentation](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/CommandBot#initialize-instance_method) for information on those.
+There are further attributes available in the initializer that set some behaviours specific to command bots. See the [documentation](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/CommandBot#initialize-instance_method) for information on those.
 
 ## Defining commands
 
@@ -37,7 +37,7 @@ bot.command(:region, chain_usable: false, description: "Gets the region the serv
   event.server.region
 end
 ```
-Attributes are passed as a hash to bot.command, after the name. See the [documentation](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/CommandContainer#command-instance_method) for available attributes.
+Attributes are passed as a hash to bot.command, after the name. See the [documentation](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/CommandContainer#command-instance_method) for available attributes.
 
 ## Permissions
 
@@ -45,7 +45,7 @@ You can set commands to only be usable by people with a certain permission level
 
 ## Rate limiting
 
-You can easily make commands only be usable every N seconds, or only K times every M seconds, using built-in rate limiting functionality. First, define a [Bucket](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/Bucket) using the [bucket](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/RateLimiter#bucket-instance_method) method:
+You can easily make commands only be usable every N seconds, or only K times every M seconds, using built-in rate limiting functionality. First, define a [Bucket](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/Bucket) using the [bucket](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/RateLimiter#bucket-instance_method) method:
 
 ```rb
 bot.bucket :memes, limit: 3, time_span: 60, delay: 10
@@ -69,10 +69,10 @@ end
 
 As you may have guessed, `%time%` gets replaced with the remaining time in seconds until the command can be used again.
 
-Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/SimpleRateLimiter) class:
+Note that the rate limits are per-user. If you want finer control over what's rate limited, or want to do rate limiting for events, use the [SimpleRateLimiter](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/SimpleRateLimiter) class:
 
 ```rb
-rate_limiter = Discordrb::Commands::SimpleRateLimiter.new
+rate_limiter = Rubycord::Commands::SimpleRateLimiter.new
 rate_limiter.bucket :example, delay: 5  # 5 seconds between each execution
 bot.message(containing: ['(╯°□°）╯︵ ┻━┻', '(ﾉಥ益ಥ）ﾉ﻿ ┻━┻', '(ノಠ益ಠ)ノ彡┻━┻']) do |event|
   next if rate_limiter.rate_limited?(:example, event.channel)
@@ -80,7 +80,7 @@ bot.message(containing: ['(╯°□°）╯︵ ┻━┻', '(ﾉಥ益ಥ）ﾉ�
 end
 ```
 
-The [rate_limited?](https://dakurei-gems.github.io/discordrb/main/Discordrb/Commands/RateLimiter#rate_limited%3F-instance_method) method allows using anything that resolves to an ID (i. e. any data class or Integer) or a symbol as the thing to be rate limited.
+The [rate_limited?](https://dakurei-gems.github.io/rubycord/main/Rubycord/Commands/RateLimiter#rate_limited%3F-instance_method) method allows using anything that resolves to an ID (i. e. any data class or Integer) or a symbol as the thing to be rate limited.
 
 ## `*args` in a command specification
 Ruby allows you to use the splat operator (`*`) before a parameter in a block to greedily grab all arguments that aren't already covered by others. This is useful when making a command that takes a text as an argument that might also contain spaces, but you don't want to have to use quotes:

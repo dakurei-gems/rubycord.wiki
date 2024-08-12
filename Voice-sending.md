@@ -1,4 +1,4 @@
-Starting from version 1.5.0, discordrb supports sending audio data into a voice channel, which can for example be used to make music playing bots.
+rubycord supports sending audio data into a voice channel, which can for example be used to make music playing bots.
 
 ## Connection
 First of all, you need to connect to a voice channel. This is done using `bot.voice_connect(channel)`, where `channel` is a `Channel` object. (It will fail if the channel is not a voice channel.) The call returns a `VoiceBot` object which is used to do the actual sending; after connecting, the `VoiceBot` for the particular server can also be accessed using `bot.voice(server)`.

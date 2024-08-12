@@ -1,6 +1,6 @@
 # Events
 
-discordrb has a sophisticated event system that allows registration of multiple event handlers and event filtering using an easy syntax.
+rubycord has a sophisticated event system that allows registration of multiple event handlers and event filtering using an easy syntax.
 
 ## Registering an event
 
@@ -49,4 +49,4 @@ end
 ```
 
 # Available events
-See the [EventContainer](https://dakurei-gems.github.io/discordrb/main/Discordrb/EventContainer) documentation for information on what events are available. (All the methods marked with "event" are events.)
+See the [EventContainer](https://dakurei-gems.github.io/rubycord/main/Rubycord/EventContainer) documentation for information on what events are available. (All the methods marked with "event" are events.)

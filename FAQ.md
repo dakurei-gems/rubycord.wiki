@@ -4,7 +4,7 @@
 
 **If you get an error like this when installing the gem**:
 
-    ERROR:  Error installing discordrb:
+    ERROR:  Error installing rubycord:
             The 'websocket-driver' native gem requires installed build tools.
 
 You're missing the development kit required to build native extensions.
@@ -31,4 +31,4 @@ Your ffi setup is screwed up, first run `gem uninstall ffi` (uninstall all versi
 
 **If you're having trouble getting voice playback to work**:
 
-Look here: https://github.com/dakurei-gems/discordrb/wiki/Voice-sending#troubleshooting
+Look here: https://github.com/dakurei-gems/rubycord/wiki/Voice-sending#troubleshooting
